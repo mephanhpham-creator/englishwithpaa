@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
+  <!-- Lily the little bear, story character of the Pooh class (December: Where Is Little Duck?) -->
+  <g stroke="#4a2f22" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M128 420 C112 330 146 262 200 262 C254 262 288 330 272 420 Z" fill="#b97a4a"/>
+    <path d="M166 420 C160 360 176 312 200 312 C224 312 240 360 234 420 Z" fill="#f3d9b8"/>
+    <ellipse cx="164" cy="420" rx="30" ry="15" fill="#8a5530"/>
+    <ellipse cx="236" cy="420" rx="30" ry="15" fill="#8a5530"/>
+    <path d="M140 296 C116 310 106 336 110 360" fill="none" stroke-width="24"/>
+    <path d="M140 296 C116 310 106 336 110 360" fill="none" stroke="#b97a4a" stroke-width="14"/>
+    <path d="M260 296 C292 284 310 254 308 226" fill="none" stroke-width="24"/>
+    <path d="M260 296 C292 284 310 254 308 226" fill="none" stroke="#b97a4a" stroke-width="14"/>
+    <circle cx="112" cy="78" r="38" fill="#b97a4a"/>
+    <circle cx="288" cy="78" r="38" fill="#b97a4a"/>
+    <ellipse cx="200" cy="160" rx="112" ry="104" fill="#b97a4a"/>
+  </g>
+  <circle cx="112" cy="80" r="20" fill="#f3b9a6"/>
+  <circle cx="288" cy="80" r="20" fill="#f3b9a6"/>
+  <ellipse cx="200" cy="200" rx="52" ry="40" fill="#f3d9b8"/>
+  <ellipse cx="158" cy="150" rx="12" ry="15" fill="#2b1d15"/>
+  <ellipse cx="242" cy="150" rx="12" ry="15" fill="#2b1d15"/>
+  <circle cx="162" cy="145" r="4" fill="#fff"/>
+  <circle cx="246" cy="145" r="4" fill="#fff"/>
+  <ellipse cx="200" cy="186" rx="17" ry="12" fill="#2b1d15"/>
+  <path d="M200 198 Q190 216 176 212 M200 198 Q210 216 224 212" fill="none" stroke="#2b1d15" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="128" cy="190" r="13" fill="#f7a99a" opacity="0.8"/>
+  <circle cx="272" cy="190" r="13" fill="#f7a99a" opacity="0.8"/>
+  <!-- a little pink bow -->
+  <path d="M232 64 L262 48 L262 84 Z M232 64 L202 48 L202 84 Z" fill="#ec2a7b" stroke="#4a2f22" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="232" cy="66" r="9" fill="#ec2a7b" stroke="#4a2f22" stroke-width="5"/>
+  <path d="M308 226 l-6 -26 M308 226 l14 -22 M308 226 l22 -6" stroke="#4a2f22" stroke-width="7" stroke-linecap="round"/>
+</svg>
