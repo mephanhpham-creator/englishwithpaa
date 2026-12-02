@@ -723,11 +723,13 @@ body::before {
 <script>
 // ---- lesson data (lớp Donal 3 tuổi, Tháng 12 — Family, Tuần 1 Buổi 3: ôn Grandpa, Grandma, Daddy, Mommy + I love my family; truyện Mimi's Family Album) ----
 const IMG = "../assets/img/", AUD = "../assets/audio/";
+// bump when a picture is replaced under the same file name, so browsers and TVs do not keep the old one
+const V = "?v=2";
 const TOYS = {
-  Grandpa: { img: IMG + "grandpa.webp",  act: "👴 Chống gậy đi chậm, giọng trầm" },
-  Grandma: { img: IMG + "grandma.webp",  act: "👵 Mỉm cười hiền, hai tay ôm má" },
-  Daddy:   { img: IMG + "daddy.webp",   act: "👨 Hai tay chống hông, vai rộng" },
-  Mommy:   { img: IMG + "mommy.webp",   act: "👩 Vòng tay ôm" },
+  Grandpa: { img: IMG + "grandpa.webp" + V, act: "👴 Chống gậy đi chậm, giọng trầm" },
+  Grandma: { img: IMG + "grandma.webp" + V, act: "👵 Mỉm cười hiền, hai tay ôm má" },
+  Daddy:   { img: IMG + "daddy.webp" + V,   act: "👨 Hai tay chống hông, vai rộng" },
+  Mommy:   { img: IMG + "mommy.webp" + V,   act: "👩 Vòng tay ôm" },
 };
 const ALL = Object.keys(TOYS);
 const COVERS = [IMG + "hide-bush.webp", IMG + "hide-stump.webp", IMG + "hide-pot.webp", IMG + "hide-mushroom.webp"];
