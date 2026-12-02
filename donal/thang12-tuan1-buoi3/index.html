@@ -638,6 +638,13 @@ body::before {
 @keyframes beat { 50% { transform: scale(1.12); } }
 .love.on { animation: beat 0.9s ease-in-out infinite; }
 .meadow.four .spot .toy { height: 80%; }
+
+/* the classroom TV hangs high: in the games, what the children tap sits at the bottom of the screen,
+   while the teacher's buttons and the question move up to the top */
+.scene[data-step="missing"], .scene[data-step="frame"], .scene[data-step="find"], .scene[data-step="sum"] { justify-content: flex-start; }
+.scene[data-step="missing"] > .row, .scene[data-step="find"] > .row, #frameAgain { order: -1; }
+#missRow, #findSpots, #frameCards, #sumCards { order: 1; margin-top: auto; }
+.scene[data-step="sum"] .question { order: -1; }
 </style>
 
 <div class="app">
