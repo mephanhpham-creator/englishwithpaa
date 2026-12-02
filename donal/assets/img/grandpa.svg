@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 480">
+  <!-- Grandpa, drawn to match dad/mum from "Kawaii family vocabulary lesson.png" -->
+  <g stroke="#8a5a3c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cane -->
+    <path d="M232 300 L232 462" stroke="#6b4423" stroke-width="10"/>
+    <path d="M232 300 C232 276 262 276 262 298" fill="none" stroke="#6b4423" stroke-width="10"/>
+    <!-- legs + shoes -->
+    <path d="M108 350 L104 440 L144 440 L150 360 L156 440 L196 440 L192 350 Z" fill="#7d8a99"/>
+    <path d="M92 442 C92 430 104 426 120 428 L146 430 L146 454 L96 454 Z" fill="#6b4423"/>
+    <path d="M154 430 L180 428 C196 426 208 430 208 442 L204 454 L154 454 Z" fill="#6b4423"/>
+    <!-- cardigan body -->
+    <path d="M86 236 C86 214 112 202 150 202 C188 202 214 214 214 236 L206 360 L94 360 Z" fill="#b97a4a"/>
+    <path d="M138 206 L150 360 L162 206 Z" fill="#f5efe2"/>
+    <circle cx="150" cy="268" r="5" fill="#f2c94c"/>
+    <circle cx="150" cy="300" r="5" fill="#f2c94c"/>
+    <!-- arms -->
+    <path d="M92 240 C70 270 66 300 72 330" fill="none" stroke-width="30" stroke="#8a5a3c"/>
+    <path d="M92 240 C70 270 66 300 72 330" fill="none" stroke-width="20" stroke="#b97a4a"/>
+    <circle cx="74" cy="338" r="14" fill="#fcd9bd"/>
+    <path d="M208 240 C224 262 232 282 232 302" fill="none" stroke-width="30" stroke="#8a5a3c"/>
+    <path d="M208 240 C224 262 232 282 232 302" fill="none" stroke-width="20" stroke="#b97a4a"/>
+    <circle cx="234" cy="300" r="14" fill="#fcd9bd"/>
+    <!-- head -->
+    <circle cx="74" cy="128" r="18" fill="#fcd9bd"/>
+    <circle cx="226" cy="128" r="18" fill="#fcd9bd"/>
+    <ellipse cx="150" cy="118" rx="80" ry="86" fill="#fcd9bd"/>
+    <!-- white hair at the sides, bald top -->
+    <path d="M72 120 C66 80 86 54 106 50 C94 74 92 98 96 126 Z" fill="#eef0f2"/>
+    <path d="M228 120 C234 80 214 54 194 50 C206 74 208 98 204 126 Z" fill="#eef0f2"/>
+  </g>
+  <!-- happy closed eyes behind round glasses -->
+  <g fill="none" stroke="#5a3a26" stroke-width="5" stroke-linecap="round">
+    <path d="M100 112 Q114 98 128 112"/>
+    <path d="M172 112 Q186 98 200 112"/>
+  </g>
+  <g fill="none" stroke="#8a5a3c" stroke-width="4">
+    <circle cx="114" cy="112" r="22"/>
+    <circle cx="186" cy="112" r="22"/>
+    <path d="M136 110 Q150 102 164 110"/>
+  </g>
+  <circle cx="100" cy="146" r="13" fill="#f7a6a0" opacity="0.75"/>
+  <circle cx="200" cy="146" r="13" fill="#f7a6a0" opacity="0.75"/>
+  <!-- moustache + smile -->
+  <path d="M122 150 C134 140 146 142 150 150 C154 142 166 140 178 150 C168 160 156 158 150 154 C144 158 132 160 122 150 Z" fill="#eef0f2" stroke="#8a5a3c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M134 164 Q150 186 166 164 Z" fill="#e8595f" stroke="#8a5a3c" stroke-width="4" stroke-linejoin="round"/>
+</svg>
