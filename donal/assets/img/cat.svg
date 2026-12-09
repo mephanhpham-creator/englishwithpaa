@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- mint circle like the farm-animal cards in "Flashcards - T12.pdf" -->
+  <circle cx="200" cy="205" r="182" fill="#c9ebe2"/>
+  <path d="M60 150 l8 -14 l8 14 l-8 14 z" fill="#9fd8c8"/>
+  <path d="M330 110 l6 -11 l6 11 l-6 11 z" fill="#9fd8c8"/>
+  <circle cx="90" cy="250" r="5" fill="#9fd8c8"/>
+  <g stroke="#5a4636" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail -->
+    <path d="M282 300 C350 300 360 230 326 214" fill="none" stroke-width="22" stroke="#5a4636"/>
+    <path d="M282 300 C350 300 360 230 326 214" fill="none" stroke-width="12" stroke="#f2a65a"/>
+    <!-- body -->
+    <path d="M128 330 C112 250 150 200 200 200 C250 200 288 250 272 330 Z" fill="#f2a65a"/>
+    <path d="M168 330 C160 270 176 236 200 236 C224 236 240 270 232 330 Z" fill="#fff4e4" stroke="none"/>
+    <!-- head -->
+    <path d="M120 112 L138 52 L178 92 Z" fill="#f2a65a"/>
+    <path d="M280 112 L262 52 L222 92 Z" fill="#f2a65a"/>
+    <ellipse cx="200" cy="140" rx="92" ry="78" fill="#f2a65a"/>
+    <!-- paws -->
+    <ellipse cx="168" cy="330" rx="24" ry="14" fill="#fff4e4"/>
+    <ellipse cx="232" cy="330" rx="24" ry="14" fill="#fff4e4"/>
+  </g>
+  <path d="M135 92 L142 66 L160 86 Z" fill="#f7b9b0"/>
+  <path d="M265 92 L258 66 L240 86 Z" fill="#f7b9b0"/>
+  <path d="M168 76 l8 18 M200 70 l0 20 M232 76 l-8 18" stroke="#d9823a" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="200" cy="170" rx="40" ry="28" fill="#fff4e4"/>
+  <ellipse cx="166" cy="136" rx="11" ry="14" fill="#3b2a20"/>
+  <ellipse cx="234" cy="136" rx="11" ry="14" fill="#3b2a20"/>
+  <circle cx="170" cy="131" r="4" fill="#fff"/>
+  <circle cx="238" cy="131" r="4" fill="#fff"/>
+  <path d="M192 158 L208 158 L200 167 Z" fill="#e8786a"/>
+  <path d="M200 167 Q192 180 182 176 M200 167 Q208 180 218 176" fill="none" stroke="#5a4636" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="146" cy="164" r="10" fill="#f7b9b0" opacity="0.8"/>
+  <circle cx="254" cy="164" r="10" fill="#f7b9b0" opacity="0.8"/>
+  <path d="M150 168 L104 160 M150 176 L106 182 M250 168 L296 160 M250 176 L294 182" stroke="#5a4636" stroke-width="3" stroke-linecap="round"/>
+</svg>

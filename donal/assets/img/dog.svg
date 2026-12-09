@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- puppy drawn to match the cat card (mint circle) -->
+  <circle cx="200" cy="205" r="182" fill="#c9ebe2"/>
+  <path d="M62 140 l8 -14 l8 14 l-8 14 z" fill="#9fd8c8"/>
+  <path d="M334 118 l6 -11 l6 11 l-6 11 z" fill="#9fd8c8"/>
+  <circle cx="318" cy="262" r="5" fill="#9fd8c8"/>
+  <g stroke="#5a4636" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- wagging tail -->
+    <path d="M276 292 C316 286 330 250 318 226" fill="none" stroke-width="20"/>
+    <path d="M276 292 C316 286 330 250 318 226" fill="none" stroke="#e8b878" stroke-width="10"/>
+    <!-- body -->
+    <path d="M128 334 C114 256 152 210 200 210 C248 210 286 256 272 334 Z" fill="#e8b878"/>
+    <!-- paws -->
+    <ellipse cx="166" cy="334" rx="26" ry="15" fill="#fff4e4"/>
+    <ellipse cx="234" cy="334" rx="26" ry="15" fill="#fff4e4"/>
+    <!-- floppy ears behind the head -->
+    <path d="M110 92 C72 96 62 160 86 196 C104 196 118 170 126 140 Z" fill="#8a5a3c"/>
+    <path d="M290 92 C328 96 338 160 314 196 C296 196 282 170 274 140 Z" fill="#8a5a3c"/>
+    <!-- head -->
+    <ellipse cx="200" cy="142" rx="88" ry="80" fill="#e8b878"/>
+  </g>
+  <path d="M168 330 C162 270 178 244 200 244 C222 244 238 270 232 330 Z" fill="#fff4e4"/>
+  <!-- patch over one eye -->
+  <ellipse cx="236" cy="128" rx="30" ry="26" fill="#c98b4f"/>
+  <ellipse cx="200" cy="176" rx="44" ry="30" fill="#fff4e4"/>
+  <ellipse cx="166" cy="134" rx="11" ry="14" fill="#3b2a20"/>
+  <ellipse cx="234" cy="134" rx="11" ry="14" fill="#3b2a20"/>
+  <circle cx="170" cy="129" r="4" fill="#fff"/>
+  <circle cx="238" cy="129" r="4" fill="#fff"/>
+  <ellipse cx="200" cy="162" rx="16" ry="11" fill="#3b2a20"/>
+  <path d="M200 173 Q190 186 178 182 M200 173 Q210 186 222 182" fill="none" stroke="#5a4636" stroke-width="4" stroke-linecap="round"/>
+  <path d="M192 186 Q200 206 208 186 Z" fill="#e8786a" stroke="#5a4636" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="144" cy="168" r="10" fill="#f7b9b0" opacity="0.8"/>
+  <circle cx="256" cy="168" r="10" fill="#f7b9b0" opacity="0.8"/>
+</svg>
