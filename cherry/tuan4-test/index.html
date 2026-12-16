@@ -1206,7 +1206,7 @@ paradePlay.addEventListener("click", () => {
     lights.classList.add("stopped");
     paradeSetQ("What's <span class=\"c-pink\">this?</span>");
     paradePlay.disabled = false; paradePlay.textContent = "▶ Play again";
-  }, 4000 + Math.random() * 2000); // about 5 s of music per round
+  }, 2000 + Math.random() * 1000); // 2–3 s of music per round
 });
 // tapping the lit picture shows and reads the answer
 lights.addEventListener("click", e => {
