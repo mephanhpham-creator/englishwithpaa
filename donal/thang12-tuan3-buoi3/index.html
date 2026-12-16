@@ -625,31 +625,41 @@ body::before {
 .eyes { font: 700 clamp(1.6rem, 5vh, 2.8rem)/1.1 var(--font-kid); color: var(--ink); margin: 0; }
 .eyes b { color: var(--kl-pink); }
 
-/* ---------- December week 3 lesson 3 (Toy Hunt) ---------- */
+/* ---------- December week 3 lesson 3: big review of the month (family, pets, toys) + Toy Hunt ---------- */
+/* 12 cards in 2 rows of 6, sized from the screen so both rows always fit */
+.grid12 {
+  --c: min(calc((100vw - 9rem) / 6.6), calc((100vh - 22rem) / 2.7), 11rem);
+  display: grid; grid-template-columns: repeat(6, var(--c)); gap: clamp(0.5rem, 1.6vh, 1rem); justify-content: center;
+}
+.grid12 .card { --size: var(--c); border-width: 0.3rem; }
+.grid12 .card .face { padding: 0.4rem; gap: 0.3rem; }
+.grid12 .card img { height: 66%; }
+.grid12 .card.pick { box-shadow: 0 0 0 0.4rem var(--kl-pink), var(--kl-shadow); }
+.grid12.wordless .card .word { visibility: hidden; }
+.grid12.wordless .card.pick .word { visibility: visible; color: var(--kl-pink); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
+.pills .word-text { font-size: clamp(1.1rem, 3.6vh, 2rem); }
+.pills .word-spk { width: clamp(2.4rem, 7vmin, 3.6rem); font-size: clamp(1rem, 3vmin, 1.6rem); }
 .meadow.five { grid-template-columns: repeat(5, auto); gap: clamp(0.6rem, 2.4vw, 2rem); }
 .meadow.five .spot { width: clamp(6.5rem, 18vh, 12rem); }
 .hunt-ans { margin: 0; font: 700 clamp(1.6rem, 5.5vh, 3.2rem)/1.15 var(--font-kid); color: var(--kl-pink); min-height: 1.2em; }
 .hunt-ans small { display: block; font-size: 0.6em; color: var(--ink); }
-/* toy parade: 3 grey cards, the colour jumps while the music plays */
-.parade3 { display: flex; gap: clamp(1rem, 4vw, 3rem); justify-content: center; }
-.parade3 { padding-bottom: 1.2rem; }
-.parade3 .card { --size: clamp(8rem, 24vh, 14rem); transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.3s ease; }
-.parade3 .card img { filter: grayscale(1) brightness(1.12) opacity(0.5); transition: filter 0.12s ease; }
-.parade3 .card .word { visibility: hidden; }
-.parade3 .card.on { transform: scale(1.07); box-shadow: 0 0 0 0.4rem var(--c), var(--kl-shadow); }
-.parade3 .card.on img { filter: none; }
-.parade3.stopped .card:not(.win) { opacity: 0.35; transform: scale(0.94); }
-.parade3 .card.win { transform: scale(1.15); animation: glow 0.8s ease-in-out infinite alternate; }
-.parade3 .card.win img { filter: none; }
-.parade3 .card.win.said .word { visibility: visible; color: var(--kl-pink); }
-.parade3.playing .card { animation: march 0.42s ease-in-out infinite alternate; }
+/* toy parade: 12 grey cards, the colour jumps while the music plays, one stays lit */
+.grid12.parade .card { transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.3s ease; }
+.grid12.parade .card img { filter: grayscale(1) brightness(1.12) opacity(0.5); transition: filter 0.12s ease; }
+.grid12.parade .card .word { visibility: hidden; }
+.grid12.parade .card.on { transform: scale(1.07); box-shadow: 0 0 0 0.35rem var(--c2), var(--kl-shadow); }
+.grid12.parade .card.on img, .grid12.parade .card.win img { filter: none; }
+.grid12.parade.stopped .card:not(.win) { opacity: 0.35; transform: scale(0.94); }
+.grid12.parade .card.win { z-index: 2; transform: scale(1.12); box-shadow: 0 0 0 0.45rem var(--c2), var(--kl-shadow); }
+.grid12.parade .card.win.said .word { visibility: visible; color: var(--kl-pink); }
 
 /* the classroom TV hangs high: what the children tap sits at the bottom of the screen,
    the teacher's buttons and the question stay at the top */
-.scene[data-step="warm"], .scene[data-step="hunt"], .scene[data-step="what"], .scene[data-step="parade"], .scene[data-step="sum"] { justify-content: flex-start; }
-.scene[data-step="warm"] > .row, .scene[data-step="hunt"] > .row, .scene[data-step="what"] > .btn, .scene[data-step="parade"] > .row { order: -1; }
-#warmSlot, #huntSpots, #whatBox, #paradeCards, #sumCards { order: 1; margin-top: auto; }
-.scene[data-step="sum"] .cards-row .card { --size: clamp(7rem, 22vh, 12rem); }
+.scene[data-step="album"], .scene[data-step="what"], .scene[data-step="missing"], .scene[data-step="hunt"], .scene[data-step="parade"], .scene[data-step="sum"] { justify-content: flex-start; }
+.scene[data-step="what"] > .btn, .scene[data-step="missing"] > .row, .scene[data-step="hunt"] > .row, .scene[data-step="parade"] > .row { order: -1; }
+#albumCards, #whatBox, #missRow, #huntSpots, #paradeCards, #sumCards { order: 1; margin-top: auto; }
+#paradeCards, #albumCards, #sumCards { padding-bottom: 0.6rem; }
 </style>
 
 <div class="app">
@@ -658,24 +668,43 @@ body::before {
   <main class="stage">
     <!-- 1. Hello + song -->
     <section class="scene" data-step="hello">
-      <div class="row"><img class="mascot-big" src="../assets/img/mimi.webp" alt=""><h1 class="big-title">Mimi's <span class="c-pink">toys!</span></h1></div>
-      <p class="hello-sub">Mimi's Family Album · Page 5 · Toy Hunt</p>
+      <div class="row"><img class="mascot-big" src="../assets/img/mimi.webp" alt=""><h1 class="big-title">Mimi's <span class="c-pink">album!</span></h1></div>
+      <p class="hello-sub">Family · Pets · Toys — Toy Hunt day</p>
       <a class="btn" href="https://www.youtube.com/watch?v=BdrZWu2dZ4c" target="_blank" rel="noopener">▶ Driving In My Car</a>
     </section>
 
-    <!-- 2. Warm up: guess the toy from the action, then "Oh no! Mimi's toys are lost!" -->
-    <section class="scene" data-step="warm" hidden>
-      <button class="word-pill" id="warmSay" type="button"><span class="word-text" id="warmText">What is <b>it?</b></span><span class="word-spk" aria-hidden="true">🔊</span></button>
-      <div class="row">
-        <button class="btn" id="warmBike" type="button">🚲 Đạp xe</button>
-        <button class="btn" id="warmTruck" type="button">🚚 Lái xe tải</button>
-        <button class="btn" id="warmDoll" type="button">🤱 Ru búp bê</button>
-        <button class="btn speak" id="warmLost" type="button">😮 Oh no!</button>
+    <!-- 2. Mimi's album: all 12 words, tap to hear -->
+    <section class="scene" data-step="album" hidden>
+      <div class="pills">
+        <button class="word-pill" type="button" data-say="Who is this?"><span class="word-text">Who is <b>this?</b></span><span class="word-spk" aria-hidden="true">🔊</span></button>
+        <button class="word-pill" type="button" data-say="What is this?"><span class="word-text">What is <b>this?</b></span><span class="word-spk" aria-hidden="true">🔊</span></button>
+        <button class="word-pill" type="button" data-say="I love my family!"><span class="word-text">I love my <b>family!</b></span><span class="word-spk" aria-hidden="true">🔊</span></button>
+        <button class="word-pill" type="button" data-say="I have a doll!"><span class="word-text">I have a <b>doll!</b></span><span class="word-spk" aria-hidden="true">🔊</span></button>
       </div>
-      <div class="corner-slot" id="warmSlot"></div>
+      <p class="answer" id="albumAns"></p>
+      <div class="grid12" id="albumCards"></div>
     </section>
 
-    <!-- 3. Toy Hunt: see the toys, hide them, find the one the teacher asks for -->
+    <!-- 3. Who is this? / What is this? — tap to peek, tap to show -->
+    <section class="scene" data-step="what" hidden>
+      <p class="question" id="whatQ">What is <span class="c-pink">this?</span></p>
+      <p class="answer" id="whatAns"></p>
+      <button class="btn" id="whatNext" type="button">🎲 Thẻ khác</button>
+      <div id="whatBox"></div>
+    </section>
+
+    <!-- 4. What's missing? -->
+    <section class="scene" data-step="missing" hidden>
+      <p class="eyes" id="missText">Look!</p>
+      <div class="row">
+        <button class="btn" id="missClose" type="button">🙈 Close your eyes!</button>
+        <button class="btn" id="missOpen" type="button" hidden>👀 Open your eyes!</button>
+        <button class="btn ghost" id="missNew" type="button">🔀 Thẻ khác</button>
+      </div>
+      <div class="cards-row" id="missRow"></div>
+    </section>
+
+    <!-- 5. Toy Hunt: see what hides where, hide, find what the teacher asks for -->
     <section class="scene" data-step="hunt" hidden>
       <div class="hunt-top">
         <button class="word-pill" id="huntSay" type="button"><span class="word-text" id="huntText">Look!</span><span class="word-spk" aria-hidden="true">🔊</span></button>
@@ -683,7 +712,7 @@ body::before {
       </div>
       <div class="row">
         <button class="btn" id="huntHide" type="button">🙈 Hide!</button>
-        <button class="btn" id="huntNext" type="button" hidden>▶ Đồ chơi tiếp theo</button>
+        <button class="btn" id="huntNext" type="button" hidden>▶ Tìm tiếp</button>
         <button class="btn speak" id="huntHint" type="button" hidden>💡 Hint</button>
         <button class="btn ghost" id="huntAgain" type="button">🔀 Chơi lại</button>
       </div>
@@ -691,33 +720,24 @@ body::before {
       <div class="meadow five" id="huntSpots"></div>
     </section>
 
-    <!-- 4. What is this? — tap to peek, tap to show -->
-    <section class="scene" data-step="what" hidden>
-      <p class="question">What is <span class="c-pink">this?</span></p>
-      <p class="answer" id="whatAns"></p>
-      <button class="btn" id="whatNext" type="button">🎲 Thẻ khác</button>
-      <div id="whatBox"></div>
-    </section>
-
-    <!-- 5. Toy Parade -->
+    <!-- 6. Toy Parade: 12 grey cards, 2–3 s of music -->
     <section class="scene" data-step="parade" hidden>
       <p class="question" id="paradeQ">Toy <span class="c-pink">parade!</span></p>
       <div class="row">
         <button class="btn" id="paradePlay" type="button">▶ Play</button>
         <button class="btn ghost" id="paradeShow" type="button" hidden>👀 Xem đáp án</button>
       </div>
-      <p class="answer" id="paradeAns"></p>
-      <div class="parade3" id="paradeCards"></div>
+      <div class="grid12 parade" id="paradeCards"></div>
     </section>
 
-    <!-- 6. Sum up -->
+    <!-- 7. Sum up -->
     <section class="scene" data-step="sum" hidden>
-      <p class="question">What is <span class="c-pink">it?</span></p>
+      <p class="question" id="sumQ">Who is <span class="c-pink">this?</span> What is <span class="c-blue">this?</span></p>
       <p class="answer" id="sumAns"></p>
-      <div class="cards-row wordless" id="sumCards"></div>
+      <div class="grid12 wordless" id="sumCards"></div>
     </section>
 
-    <!-- 7. Bye -->
+    <!-- 8. Bye -->
     <section class="scene" data-step="bye" hidden>
       <div class="row"><img class="mascot-big" src="../assets/img/mimi.webp" alt=""><h2 class="big-title">Good<span class="c-pink">bye!</span></h2></div>
       <a class="btn" href="https://www.youtube.com/watch?v=PraN5ZoSjiY" target="_blank" rel="noopener">▶ Bye Bye Goodbye</a>
@@ -733,29 +753,38 @@ body::before {
 <div class="fx" id="fx" aria-hidden="true"></div>
 
 <script>
-// ---- lesson data (lớp Donal 3 tuổi, Tháng 12 — Family, Tuần 3 Buổi 3: Toy Hunt, ôn Bike, Truck, Doll; What is this? – A bike. | I have a doll.) ----
+// ---- lesson data (lớp Donal 3 tuổi, Tháng 12 — Family, Tuần 3 Buổi 3: Toy Hunt, ôn tất cả từ đã học trong tháng:
+//      Grandpa, Grandma, Daddy, Mommy, Brother, Sister, Baby, Dog, Cat, Bike, Truck, Doll) ----
 const IMG = "../assets/img/", AUD = "../assets/audio/";
-const V = "?v=1"; // bump when a picture is replaced under the same file name
-const TOYS = {
-  Bike:  { img: IMG + "bike.svg" + V,  it: "A bike!" },
-  Truck: { img: IMG + "truck.svg" + V, it: "A truck!" },
-  Doll:  { img: IMG + "doll.svg" + V,  it: "A doll!" },
-};
-const ALL = Object.keys(TOYS);
+const V = "?v=2"; // bump when a picture is replaced under the same file name
+const WHO = ["Grandpa", "Grandma", "Daddy", "Mommy", "Brother", "Sister", "Baby"];
+const WHAT = ["Dog", "Cat", "Bike", "Truck", "Doll"];
+const PIC = { Grandpa: "grandpa.webp", Grandma: "grandma.webp", Daddy: "daddy.webp", Mommy: "mommy.webp", Brother: "brother.webp", Sister: "sister.webp",
+  Baby: "baby.webp", Dog: "dog.svg", Cat: "cat.svg", Bike: "bike.svg", Truck: "truck.svg", Doll: "doll.svg" };
+const TOYS = {};
+WHO.forEach(k => { TOYS[k] = { img: IMG + PIC[k] + V, who: true, it: `${k}!`, ask: "Who is this?", find: `Where is ${k}?` }; });
+WHAT.forEach(k => { const l = k.toLowerCase(); TOYS[k] = { img: IMG + PIC[k] + V, who: false, it: `A ${l}!`, ask: "What is this?", find: `Find the ${l}!` }; });
+const ALL = [...WHO, ...WHAT];
 const NEW = ALL;
 const COVERS = ["hide-bush", "hide-stump", "hide-pot", "hide-mushroom", "hide-box"].map(n => IMG + n + ".webp");
 // recorded sentences (assets/audio), so the sound does not depend on the TV having an English voice
-const CLIPS = { "What is this?": AUD + "what-is-this.wav", "What is it?": AUD + "what-is-it.wav", "I have a doll!": AUD + "i-have-a-doll.wav",
-  "Oh no! Mimi's toys are lost! Let's find them!": AUD + "toys-lost.wav" };
-ALL.forEach(k => { const l = k.toLowerCase(); CLIPS[k] = AUD + l + ".wav"; CLIPS[TOYS[k].it] = AUD + "a-" + l + ".wav"; CLIPS[`Find the ${l}!`] = AUD + "find-" + l + ".wav"; });
+const CLIPS = { "What is this?": AUD + "what-is-this.wav", "Who is this?": AUD + "who-is-this.wav", "What's missing?": AUD + "whats-missing.wav",
+  "I have a doll!": AUD + "i-have-a-doll.wav", "I love my family!": AUD + "i-love-my-family.wav" };
+ALL.forEach(k => {
+  const l = k.toLowerCase(), t = TOYS[k];
+  CLIPS[k] = AUD + l + ".wav";
+  CLIPS[t.find] = AUD + (t.who ? "where-" : "find-") + l + ".wav";
+  if (!t.who) CLIPS[t.it] = AUD + "a-" + l + ".wav";
+});
 const STEPS = [
-  { id: "hello",  label: "Hello",          note: "<b>Warm up:</b> chào “Hello, everyone! How are you today?”. Bấm nút mở bài Driving In My Car (2–3 phút đầu); cô và các bé làm động tác lái xe, đạp xe theo bài." },
-  { id: "warm",   label: "What is it?",    note: "<b>Đoán đồ chơi:</b> cô làm động tác (đạp xe / lái xe tải / ru búp bê) và bấm nút tương ứng, máy hỏi “What is it?”; cả lớp đoán, một bé chạm thẻ úp dưới cùng để lật. Cuối cùng bấm 😮 Oh no!: “Mimi's toys are lost! Let's find them!”" },
-  { id: "hunt",   label: "Toy Hunt",       note: "<b>Toy Hunt:</b> 3 đồ chơi hiện ra trước, cả lớp gọi tên. Bấm 🙈 Hide! để giấu (có 2 chỗ trống). Cô bấm ▶, máy nói “Find the bike!”; một bé chạm chỗ nấp. Đúng: đồ chơi bay vào giỏ, cả lớp nói “A bike!”; bé bí thì bấm 💡 Hint. Song song cô giấu đồ chơi thật/thẻ giấy quanh lớp cho 3 nhóm đi tìm như giáo án." },
-  { id: "what",   label: "What is this?",  note: "<b>What is this?:</b> cô hỏi, một bé chạm thẻ: lần 1 hé một nửa để đoán, lần 2 hiện hết và hiện câu trả lời. Cả lớp nói “A bike!” / “Bike!” (từ đơn cũng được)." },
-  { id: "parade", label: "Toy Parade",     note: "<b>Toy Parade:</b> các bé cầm đồ chơi đã tìm được đi vòng tròn khi nhạc chạy. Bấm ▶ Play: nhạc chạy khoảng 2–3 giây, màu nhảy qua các thẻ; nhạc dừng, thẻ nào sáng thì cô hỏi “What's this?”, cả lớp trả lời, rồi bấm 👀 để hiện đáp án. Chơi 4–5 lượt." },
-  { id: "sum",    label: "Review",         note: "<b>Sum up:</b> cô hỏi “What is it?”, cả lớp trả lời; một bé chạm thẻ để hiện tên (không có tiếng máy). Ôm búp bê: “I have a doll!”" },
-  { id: "bye",    label: "Bye",            note: "<b>Goodbye:</b> “Time to say goodbye!” Mở bài Bye Bye Goodbye, cả lớp vẫy tay." },
+  { id: "hello",   label: "Hello",          note: "<b>Warm up:</b> chào “Hello, everyone! How are you today?”. Bấm nút mở bài Driving In My Car (2–3 phút đầu); cô và các bé làm động tác lái xe, đạp xe theo bài. “Oh no! Mimi's toys are lost! Let's find them!”" },
+  { id: "album",   label: "Mimi's album",   note: "<b>Point and Say (ôn cả tháng):</b> 12 thẻ: gia đình – thú cưng – đồ chơi. Cô hỏi “Who is this?” (người) / “What is this?” (con vật, đồ chơi); một bé lên chạm thẻ, máy đọc tên, cả lớp nhắc lại + làm động tác. Các nút câu ở trên: cả lớp nói “I love my family!”, ôm búp bê nói “I have a doll!”." },
+  { id: "what",    label: "Who? What?",     note: "<b>Who is this? / What is this?:</b> thẻ ngẫu nhiên trong 12 thẻ. Cô đọc câu hỏi trên màn hình, một bé chạm thẻ: lần 1 hé một nửa để đoán, lần 2 hiện hết và hiện câu trả lời. Từ đơn cũng được." },
+  { id: "missing", label: "What's missing?", note: "<b>What's missing?:</b> 4 thẻ ngẫu nhiên; cả lớp gọi tên. Bấm “Close your eyes!”, máy cất 1 thẻ. Bấm “Open your eyes!”, máy hỏi “What's missing?”; cả lớp đoán, rồi một bé chạm ô “?” để hiện thẻ. Bấm 🔀 để đổi bộ 4 thẻ khác." },
+  { id: "hunt",    label: "Toy Hunt",       note: "<b>Toy Hunt:</b> 5 thẻ (người, con vật, đồ chơi) hiện ra trước, cả lớp gọi tên. Bấm 🙈 Hide! để giấu. Cô bấm ▶, máy nói “Where is Daddy?” / “Find the bike!”; một bé chạm chỗ nấp. Đúng: thẻ bay vào giỏ, cả lớp nói tên. Bé bí thì bấm 💡 Hint. 🔀 Chơi lại = 5 thẻ mới. Song song cô giấu đồ chơi thật/thẻ giấy quanh lớp cho 3 nhóm đi tìm như giáo án." },
+  { id: "parade",  label: "Toy Parade",     note: "<b>Toy Parade:</b> các bé cầm đồ chơi/thẻ đã tìm được đi vòng tròn khi nhạc chạy. Bấm ▶ Play: nhạc chạy 2–3 giây, màu nhảy qua 12 thẻ; nhạc dừng, thẻ nào sáng thì cô hỏi “Who is this?” / “What's this?”, cả lớp trả lời, rồi bấm 👀 để hiện đáp án." },
+  { id: "sum",     label: "Review",         note: "<b>Sum up:</b> cô chỉ từng thẻ hỏi “Who is this?” / “What is it?”, cả lớp trả lời; một bé chạm thẻ để hiện tên (không có tiếng máy)." },
+  { id: "bye",     label: "Bye",            note: "<b>Goodbye:</b> “Time to say goodbye!” Mở bài Bye Bye Goodbye, cả lớp vẫy tay." },
 ];
 const STORE_KEY = "donal-t12-w3b3-step";
 
@@ -902,6 +931,8 @@ function say3(text) {
 
 
 const answerHtml = k => `<span class="c-pink">${TOYS[k].it}</span>`;
+const askHtml = k => TOYS[k].who ? 'Who is <span class="c-pink">this?</span>' : 'What is <span class="c-pink">this?</span>';
+const pop = el => { el.classList.remove("reveal"); void el.offsetWidth; el.classList.add("reveal"); };
 // a face-down card the children tap to turn over
 function hiddenCard(k, onOpen) {
   const s = document.createElement("button");
@@ -913,30 +944,79 @@ function hiddenCard(k, onOpen) {
   return s;
 }
 
-// ---- step 2: guess the toy from the teacher's action; then the toys are lost ----
-const warmSlot = document.getElementById("warmSlot");
-const warmText = document.getElementById("warmText");
-let warmLast = null;
-function warmRound(k, action) {
-  warmLast = "What is it?";
-  warmText.innerHTML = `${action} What is <b>it?</b>`;
-  warmSlot.replaceChildren(hiddenCard(k, () => { say(TOYS[k].it); warmText.innerHTML = answerHtml(k); }));
-  say("What is it?");
-}
-document.getElementById("warmBike").addEventListener("click", () => warmRound("Bike", "🚲"));
-document.getElementById("warmTruck").addEventListener("click", () => warmRound("Truck", "🚚"));
-document.getElementById("warmDoll").addEventListener("click", () => warmRound("Doll", "🤱"));
-document.getElementById("warmLost").addEventListener("click", () => {
-  warmLast = "Oh no! Mimi's toys are lost! Let's find them!";
-  warmText.innerHTML = "Oh no! Mimi's toys are <b>lost!</b>";
-  const m = document.createElement("img"); m.src = IMG + "mimi.webp"; m.alt = "Mimi"; m.className = "mascot-big reveal";
-  warmSlot.replaceChildren(m);
-  say(warmLast);
-});
-document.getElementById("warmSay").addEventListener("click", () => { if (warmLast) say(warmLast); });
-warmSlot.innerHTML = `<div class="waiting">?</div>`;
+// ---- step 2: Mimi's album — 12 cards, tap to hear the word; sentence pills on top ----
+const albumAns = document.getElementById("albumAns");
+document.getElementById("albumCards").replaceChildren(...ALL.map(k => {
+  const c = card(k);
+  c.addEventListener("click", () => {
+    document.querySelectorAll("#albumCards .card").forEach(x => x.classList.toggle("pick", x === c));
+    albumAns.innerHTML = answerHtml(k); pop(albumAns);
+    say(k);
+  });
+  return c;
+}));
+document.querySelectorAll("[data-step='album'] [data-say]").forEach(b => b.addEventListener("click", () => say(b.dataset.say)));
 
-// ---- step 3: Toy Hunt — show first, hide, the teacher asks with ▶; two spots stay empty ----
+// ---- step 3: Who is this? / What is this? — tap once to peek, twice to show; no voice, the class answers ----
+const whatBox = document.getElementById("whatBox");
+const whatAns = document.getElementById("whatAns");
+const whatQ = document.getElementById("whatQ");
+const whatDraw = dealer(ALL);
+function whatShow() {
+  const k = whatDraw();
+  whatAns.innerHTML = ""; whatQ.innerHTML = askHtml(k);
+  const m = document.createElement("button");
+  m.type = "button"; m.className = "mystery"; m.setAttribute("aria-label", "Thẻ bí mật");
+  m.appendChild(card(k, { big: true, word: false }));
+  m.insertAdjacentHTML("beforeend", `<div class="curtain">?</div>`);
+  m.addEventListener("click", () => {
+    if (!m.classList.contains("peek")) { m.classList.add("peek"); return; }
+    if (m.classList.contains("open")) return;
+    m.classList.add("open"); m.setAttribute("aria-label", k);
+    whatAns.innerHTML = answerHtml(k); pop(whatAns);
+    setTimeout(() => stars(...centre(m)), 500);
+  });
+  whatBox.replaceChildren(m);
+}
+document.getElementById("whatNext").addEventListener("click", whatShow);
+whatShow();
+
+// ---- step 4: What's missing? — 4 random cards, hide one while the class closes its eyes ----
+const missRow = document.getElementById("missRow");
+const missText = document.getElementById("missText");
+const missClose = document.getElementById("missClose");
+const missOpen = document.getElementById("missOpen");
+let missSet = [], missing = null, missDraw = null;
+const faceUp = k => { const c = card(k); c.addEventListener("click", () => say(k)); return c; };
+function missNew() {
+  // always a mix: 2 family + 1 pet + 1 toy, in a random order
+  missSet = shuffle([...shuffle(WHO).slice(0, 2), pick(["Dog", "Cat"]), pick(["Bike", "Truck", "Doll"])]);
+  missDraw = dealer(missSet);
+  missRow.classList.remove("closed");
+  missRow.replaceChildren(...missSet.map(faceUp));
+  missText.innerHTML = `Look! <b>${missSet.join(", ")}.</b>`;
+  missClose.hidden = false; missOpen.hidden = true;
+}
+missClose.addEventListener("click", () => {
+  missing = missDraw();
+  missRow.replaceChildren(...missSet.map(faceUp));
+  missRow.classList.add("closed");
+  missText.innerHTML = "Close your <b>eyes!</b> 🙈";
+  missClose.hidden = true; missOpen.hidden = false;
+});
+missOpen.addEventListener("click", () => {
+  missRow.classList.remove("closed");
+  missRow.replaceChildren(...missSet.map(k => k !== missing ? faceUp(k) : hiddenCard(k, () => {
+    say(k); praise("Yes!"); missText.innerHTML = `<b>${k}!</b>`; missClose.hidden = false;
+  })));
+  missText.innerHTML = "What's <b>missing?</b>";
+  say("What's missing?");
+  missOpen.hidden = true;
+});
+document.getElementById("missNew").addEventListener("click", missNew);
+missNew();
+
+// ---- step 5: Toy Hunt — 5 cards (family, pet, toy) show first, hide, the teacher asks with ▶ ----
 const huntSpots = document.getElementById("huntSpots");
 const huntText = document.getElementById("huntText");
 const huntAns = document.getElementById("huntAns");
@@ -945,26 +1025,26 @@ const huntNextBtn = document.getElementById("huntNext");
 const huntHint = document.getElementById("huntHint");
 const huntBasket = document.getElementById("huntBasket");
 let huntLeft = [], huntGoal = null, huntCount = 0, huntHintTimer = null;
-const huntAsk = () => { if (huntGoal) say(`Find the ${huntGoal.toLowerCase()}!`); };
+const findHtml = k => TOYS[k].who ? `Where is <b>${k}?</b>` : `Find the <b>${k.toLowerCase()}!</b>`;
+const huntAsk = () => { if (huntGoal) say(TOYS[huntGoal].find); };
 function huntDeal() {
   clearTimeout(huntHintTimer);
-  huntLeft = [...ALL]; huntGoal = null; huntCount = 0; huntAns.innerHTML = "";
+  // 2 family + 1 pet + 2 toys
+  const keys = shuffle([...shuffle(WHO).slice(0, 2), pick(["Dog", "Cat"]), ...shuffle(["Bike", "Truck", "Doll"]).slice(0, 2)]);
+  huntLeft = [...keys]; huntGoal = null; huntCount = 0; huntAns.innerHTML = "";
   document.getElementById("huntCount").textContent = 0;
-  const keys = shuffle([...ALL, null, null]);
   huntSpots.replaceChildren(...keys.map((key, i) => {
     const s = document.createElement("button");
-    s.type = "button"; s.className = "spot" + (key ? " peek" : ""); s.dataset.key = key || "";
-    s.setAttribute("aria-label", key || "Chỗ trống");
-    s.innerHTML = (key ? `<img class="toy" src="${TOYS[key].img}" alt="">` : "") + `<img class="cover" src="${COVERS[i]}" alt="">`;
+    s.type = "button"; s.className = "spot peek"; s.dataset.key = key; s.setAttribute("aria-label", key);
+    s.innerHTML = `<img class="toy" src="${TOYS[key].img}" alt=""><img class="cover" src="${COVERS[i]}" alt="">`;
     s.addEventListener("click", () => {
       if (s.classList.contains("found") || !huntGoal) return;
       if (key === huntGoal) {
         clearTimeout(huntHintTimer); s.classList.remove("hint");
         s.classList.add("found"); huntGoal = null;
         huntText.innerHTML = `<b>${key}!</b>`;
-        huntAns.innerHTML = TOYS[key].it + (key === "Doll" ? "<small>I have a doll!</small>" : "");
-        huntAns.classList.remove("reveal"); void huntAns.offsetWidth; huntAns.classList.add("reveal");
-        say(TOYS[key].it); stars(...centre(s)); praise("Yes!");
+        huntAns.innerHTML = TOYS[key].it + (key === "Doll" ? "<small>I have a doll!</small>" : ""); pop(huntAns);
+        say(TOYS[key].who ? key : TOYS[key].it); stars(...centre(s)); praise("Yes!");
         setTimeout(() => {
           fly(TOYS[key].img, s.querySelector(".toy"), huntBasket, 0.6);
           s.querySelector(".toy").style.visibility = "hidden";
@@ -973,7 +1053,7 @@ function huntDeal() {
         huntLeft = huntLeft.filter(k => k !== key);
         huntHint.hidden = true;
         setTimeout(() => {
-          if (huntLeft.length) { huntNextBtn.textContent = "▶ Đồ chơi tiếp theo"; huntNextBtn.hidden = false; }
+          if (huntLeft.length) { huntNextBtn.textContent = "▶ Tìm tiếp"; huntNextBtn.hidden = false; }
           else { huntText.innerHTML = "Great <b>job!</b>"; praise("Yay!"); }
         }, 1800);
       } else {
@@ -989,13 +1069,13 @@ huntHide.addEventListener("click", () => {
   huntSpots.querySelectorAll(".spot").forEach(s => { s.classList.remove("peek"); s.setAttribute("aria-label", "Chỗ nấp"); });
   huntHide.hidden = true;
   huntNextBtn.textContent = "▶ Bắt đầu"; huntNextBtn.hidden = false;
-  huntText.textContent = "Find the…!";
+  huntText.textContent = "Where is…?";
 });
 huntNextBtn.addEventListener("click", () => {
   if (!huntLeft.length) return;
   huntGoal = pick(huntLeft);
   // the sentence stays on screen: with no sound the teacher reads it
-  huntText.innerHTML = `Find the <b>${huntGoal.toLowerCase()}!</b>`;
+  huntText.innerHTML = findHtml(huntGoal);
   huntAns.innerHTML = "";
   huntNextBtn.hidden = true; huntHint.hidden = false;
   huntAsk();
@@ -1010,61 +1090,39 @@ document.getElementById("huntSay").addEventListener("click", huntAsk);
 document.getElementById("huntAgain").addEventListener("click", huntDeal);
 huntDeal();
 
-// ---- step 4: What is this? — tap once to peek, twice to show; no voice, the class answers ----
-const whatBox = document.getElementById("whatBox");
-const whatAns = document.getElementById("whatAns");
-const whatDraw = dealer(NEW);
-function whatShow() {
-  const k = whatDraw();
-  whatAns.innerHTML = "";
-  const m = document.createElement("button");
-  m.type = "button"; m.className = "mystery"; m.setAttribute("aria-label", "Thẻ bí mật");
-  m.appendChild(card(k, { big: true, word: false }));
-  m.insertAdjacentHTML("beforeend", `<div class="curtain">?</div>`);
-  m.addEventListener("click", () => {
-    if (!m.classList.contains("peek")) { m.classList.add("peek"); return; }
-    if (m.classList.contains("open")) return;
-    m.classList.add("open"); m.setAttribute("aria-label", k);
-    whatAns.innerHTML = answerHtml(k); whatAns.classList.remove("reveal"); void whatAns.offsetWidth; whatAns.classList.add("reveal");
-    setTimeout(() => stars(...centre(m)), 500);
-  });
-  whatBox.replaceChildren(m);
-}
-document.getElementById("whatNext").addEventListener("click", whatShow);
-whatShow();
-
-// ---- step 5: Toy Parade — 2–3 s of music, the colour jumps, one card stays lit ----
+// ---- step 6: Toy Parade — 2–3 s of music, the colour jumps around 12 cards, one stays lit ----
 const paradeCards = document.getElementById("paradeCards");
 const paradeQ = document.getElementById("paradeQ");
-const paradeAns = document.getElementById("paradeAns");
 const paradePlay = document.getElementById("paradePlay");
 const paradeShow = document.getElementById("paradeShow");
-const PCOLORS = ["#ec2a7b", "#29a8e0", "#22c3b0"];
+const PCOLORS = ["#ec2a7b", "#29a8e0", "#22c3b0", "#ffc928", "#6a3d9a", "#f7941d"];
 const paradeDraw = dealer(ALL);
 let paradeTimer = null, paradeStop = null, paradeWin = null;
-paradeCards.replaceChildren(...ALL.map((k, i) => { const c = card(k); c.style.setProperty("--c", PCOLORS[i]); c.dataset.key = k; c.tabIndex = -1; return c; }));
+paradeCards.replaceChildren(...ALL.map((k, i) => { const c = card(k); c.style.setProperty("--c2", PCOLORS[i % 6]); c.dataset.key = k; c.tabIndex = -1; return c; }));
 const pcards = () => [...paradeCards.querySelectorAll(".card")];
 function paradeReset() {
   clearInterval(paradeTimer); clearTimeout(paradeStop); stopMusic();
-  paradeCards.classList.remove("playing", "stopped");
+  paradeCards.classList.remove("stopped");
   pcards().forEach(c => c.classList.remove("on", "win", "said"));
-  paradeWin = null; paradeAns.innerHTML = ""; paradeShow.hidden = true; paradePlay.disabled = false;
+  paradeWin = null; paradeShow.hidden = true; paradePlay.disabled = false;
   paradeQ.innerHTML = 'Toy <span class="c-pink">parade!</span>';
 }
 paradePlay.addEventListener("click", () => {
   paradeReset();
   paradePlay.disabled = true;
-  paradeCards.classList.add("playing");
   paradeQ.innerHTML = '🎵 Let\'s <span class="c-pink">march!</span>';
   startMusic();
-  let i = 0;
-  paradeTimer = setInterval(() => { pcards().forEach((c, j) => c.classList.toggle("on", j === i % 3)); i++; }, 260);
+  const cs = pcards(); let last = -1;
+  paradeTimer = setInterval(() => {
+    let j; do { j = Math.floor(Math.random() * cs.length); } while (j === last); last = j;
+    cs.forEach((c, n) => c.classList.toggle("on", n === j));
+  }, 180);
   paradeStop = setTimeout(() => {
     clearInterval(paradeTimer); stopMusic();
     paradeWin = paradeDraw();
-    paradeCards.classList.remove("playing"); paradeCards.classList.add("stopped");
-    pcards().forEach(c => { c.classList.remove("on"); c.classList.toggle("win", c.dataset.key === paradeWin); });
-    paradeQ.innerHTML = 'Stop! What\'s <span class="c-pink">this?</span>';
+    paradeCards.classList.add("stopped");
+    cs.forEach(c => { c.classList.remove("on"); c.classList.toggle("win", c.dataset.key === paradeWin); });
+    paradeQ.innerHTML = "Stop! " + askHtml(paradeWin);
     beep();
     paradeShow.hidden = false; paradePlay.disabled = false;
   }, 2000 + Math.random() * 1000); // 2–3 s of music
@@ -1073,19 +1131,21 @@ paradeShow.addEventListener("click", () => {
   if (!paradeWin) return;
   const c = paradeCards.querySelector(`[data-key="${paradeWin}"]`);
   c.classList.add("said");
-  paradeAns.innerHTML = answerHtml(paradeWin); paradeAns.classList.remove("reveal"); void paradeAns.offsetWidth; paradeAns.classList.add("reveal");
-  say(TOYS[paradeWin].it); stars(...centre(c));
+  // the answer joins the question on the same line, so the 12 cards keep their room
+  paradeQ.innerHTML = askHtml(paradeWin) + " " + answerHtml(paradeWin); pop(paradeQ);
+  say(TOYS[paradeWin].who ? paradeWin : TOYS[paradeWin].it); stars(...centre(c));
 });
-paradeCards.addEventListener("click", e => { const c = e.target.closest(".card.win"); if (c) paradeShow.click(); });
+paradeCards.addEventListener("click", e => { if (e.target.closest(".card.win")) paradeShow.click(); });
 
-// ---- step 6: sum up — tap a card to show the name (no voice: the class answers) ----
+// ---- step 7: sum up — tap a card to show the name (no voice: the class answers) ----
 const sumAns = document.getElementById("sumAns");
+const sumQ = document.getElementById("sumQ");
 document.getElementById("sumCards").replaceChildren(...ALL.map(k => {
   const c = card(k);
   c.addEventListener("click", () => {
     document.querySelectorAll("#sumCards .card").forEach(x => x.classList.toggle("pick", x === c));
-    sumAns.innerHTML = answerHtml(k);
-    sumAns.classList.remove("reveal"); void sumAns.offsetWidth; sumAns.classList.add("reveal");
+    sumQ.innerHTML = askHtml(k);
+    sumAns.innerHTML = answerHtml(k); pop(sumAns);
     stars(...centre(c));
   });
   return c;
