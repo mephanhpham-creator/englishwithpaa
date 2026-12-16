@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- beige circle like the job cards in "Flashcards - T12.pdf": a chef cooking -->
+  <circle cx="200" cy="205" r="182" fill="#efe1cf"/>
+  <path d="M328 92 l8 -15 l8 15 l-8 15 z" fill="#cdb497"/>
+  <circle cx="70" cy="150" r="6" fill="#cdb497"/>
+  <g stroke="#4a3a2e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- body -->
+    <path d="M128 372 C124 300 150 262 200 262 C250 262 276 300 272 372 Z" fill="#ffffff"/>
+    <path d="M200 268 L200 372" fill="none"/>
+    <circle cx="184" cy="298" r="5" fill="#4a3a2e"/>
+    <circle cx="184" cy="332" r="5" fill="#4a3a2e"/>
+    <!-- neck scarf -->
+    <path d="M168 262 L200 284 L232 262 Z" fill="#e8463c"/>
+    <!-- head -->
+    <circle cx="200" cy="200" r="58" fill="#ffe0c2"/>
+    <!-- hat -->
+    <path d="M146 166 C118 150 124 96 160 100 C166 62 234 62 240 100 C276 96 282 150 254 166 Z" fill="#ffffff"/>
+    <rect x="146" y="156" width="108" height="26" rx="8" fill="#ffffff"/>
+    <!-- arm + pan -->
+    <path d="M262 300 C290 290 302 268 300 250" fill="none" stroke-width="22" stroke="#4a3a2e"/>
+    <path d="M262 300 C290 290 302 268 300 250" fill="none" stroke-width="12" stroke="#ffffff"/>
+    <path d="M300 246 L346 232" stroke-width="12"/>
+    <ellipse cx="300" cy="236" rx="2" ry="2"/>
+    <path d="M222 236 Q262 262 312 236 Z" fill="#5d5d6e"/>
+    <ellipse cx="267" cy="236" rx="46" ry="10" fill="#7b7b8e"/>
+  </g>
+  <!-- egg in the pan -->
+  <ellipse cx="262" cy="233" rx="22" ry="6" fill="#fff"/>
+  <circle cx="264" cy="231" r="6" fill="#ffc928"/>
+  <!-- steam -->
+  <path d="M250 214 C242 200 258 192 250 178 M276 214 C268 200 284 192 276 178" stroke="#b9a58e" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- face -->
+  <ellipse cx="182" cy="204" rx="7" ry="9" fill="#3b2a20"/>
+  <ellipse cx="218" cy="204" rx="7" ry="9" fill="#3b2a20"/>
+  <path d="M184 228 Q200 242 216 228" stroke="#3b2a20" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <circle cx="166" cy="222" r="9" fill="#f7b9b0" opacity="0.8"/>
+  <circle cx="234" cy="222" r="9" fill="#f7b9b0" opacity="0.8"/>
+  <path d="M182 222 C190 214 196 216 200 220 C204 216 210 214 218 222" stroke="#4a3a2e" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

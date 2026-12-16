@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- beige circle like the job cards in "Flashcards - T12.pdf": a driver in a yellow bus -->
+  <circle cx="200" cy="205" r="182" fill="#efe1cf"/>
+  <path d="M330 96 l8 -15 l8 15 l-8 15 z" fill="#cdb497"/>
+  <circle cx="72" cy="140" r="6" fill="#cdb497"/>
+  <ellipse cx="200" cy="330" rx="160" ry="14" fill="#dcc8af"/>
+  <g stroke="#4a3a2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- bus -->
+    <path d="M48 316 L48 150 Q48 124 74 124 L300 124 Q330 124 340 152 L358 230 L358 316 Z" fill="#ffc928"/>
+    <!-- passenger windows -->
+    <rect x="66" y="146" width="56" height="62" rx="10" fill="#cfeefc"/>
+    <rect x="136" y="146" width="56" height="62" rx="10" fill="#cfeefc"/>
+    <!-- driver window -->
+    <path d="M208 146 L300 146 Q314 146 318 160 L332 220 L208 220 Z" fill="#cfeefc"/>
+    <rect x="40" y="290" width="326" height="20" rx="10" fill="#c9c9d6"/>
+    <circle cx="110" cy="318" r="32" fill="#3d3a4a"/>
+    <circle cx="290" cy="318" r="32" fill="#3d3a4a"/>
+  </g>
+  <circle cx="110" cy="318" r="12" fill="#d9d9e3"/>
+  <circle cx="290" cy="318" r="12" fill="#d9d9e3"/>
+  <rect x="340" y="244" width="16" height="16" rx="4" fill="#fff4b0" stroke="#4a3a2e" stroke-width="5"/>
+  <!-- driver -->
+  <g stroke="#4a3a2e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M232 220 C232 196 248 186 264 186 C280 186 292 196 292 220 Z" fill="#2f6db5"/>
+    <circle cx="262" cy="168" r="24" fill="#ffe0c2"/>
+    <path d="M236 160 C236 136 290 134 290 160 L296 162 L236 162 Z" fill="#2f6db5"/>
+    <!-- steering wheel -->
+    <circle cx="300" cy="206" r="16" fill="none" stroke-width="7"/>
+  </g>
+  <circle cx="256" cy="170" r="3.5" fill="#3b2a20"/>
+  <circle cx="272" cy="170" r="3.5" fill="#3b2a20"/>
+  <path d="M256 180 Q264 186 272 180" stroke="#3b2a20" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- stripe -->
+  <rect x="52" y="234" width="302" height="14" fill="#f78c2e"/>
+</svg>

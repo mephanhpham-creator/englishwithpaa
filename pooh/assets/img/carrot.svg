@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- light-blue circle like the Letter C cards in "Flashcards - T12.pdf" -->
+  <circle cx="200" cy="205" r="182" fill="#d3ecf8"/>
+  <path d="M318 270 l7 -13 l7 13 l-7 13 z" fill="#7cc4ea"/>
+  <circle cx="86" cy="130" r="6" fill="#7cc4ea"/>
+  <path d="M74 260 l6 -11 l6 11 l-6 11 z" fill="#7cc4ea"/>
+  <g stroke="#3d3a4a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- leaves -->
+    <path d="M232 118 C214 80 196 60 168 56 C178 86 196 108 222 128 Z" fill="#6cc04a"/>
+    <path d="M240 112 C246 70 266 48 296 44 C294 78 276 104 250 124 Z" fill="#7ccf55"/>
+    <path d="M250 124 C276 96 306 88 334 98 C316 122 288 136 258 136 Z" fill="#5ab33c"/>
+    <!-- root -->
+    <path d="M214 120 C252 104 290 136 276 172 L148 344 C138 356 122 350 126 334 L196 146 C200 134 204 126 214 120 Z" fill="#f78c2e"/>
+  </g>
+  <path d="M212 170 L236 178 M196 214 L220 222 M178 262 L198 268 M160 306 L176 312" stroke="#c8611b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M222 140 C236 136 248 140 254 150" stroke="#ffc08a" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>
