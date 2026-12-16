@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- red kids' bike, drawn to match the dog and cat cards -->
+  <circle cx="200" cy="205" r="182" fill="#ffeab0"/>
+  <path d="M62 120 l8 -14 l8 14 l-8 14 z" fill="#ffd36b"/>
+  <path d="M330 104 l6 -11 l6 11 l-6 11 z" fill="#ffd36b"/>
+  <circle cx="336" cy="300" r="5" fill="#ffd36b"/>
+  <ellipse cx="200" cy="332" rx="150" ry="12" fill="#f3d38a"/>
+  <g stroke="#5a4636" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- wheels -->
+    <circle cx="112" cy="266" r="62" fill="#fff" stroke-width="14"/>
+    <circle cx="288" cy="266" r="62" fill="#fff" stroke-width="14"/>
+    <g stroke="#b9b0a6" stroke-width="4">
+      <path d="M112 210 V322 M56 266 H168 M72 226 L152 306 M152 226 L72 306"/>
+      <path d="M288 210 V322 M232 266 H344 M248 226 L328 306 M328 226 L248 306"/>
+    </g>
+    <circle cx="112" cy="266" r="10" fill="#5a4636"/>
+    <circle cx="288" cy="266" r="10" fill="#5a4636"/>
+    <!-- frame -->
+    <path d="M112 266 L176 266 L150 186 Z" fill="none" stroke="#5a4636" stroke-width="20"/>
+    <path d="M112 266 L176 266 L150 186 Z" fill="none" stroke="#ec4a5e" stroke-width="10"/>
+    <path d="M176 266 L262 186 L150 186 M262 186 L288 266" fill="none" stroke="#5a4636" stroke-width="20"/>
+    <path d="M176 266 L262 186 L150 186 M262 186 L288 266" fill="none" stroke="#ec4a5e" stroke-width="10"/>
+    <!-- seat post + seat -->
+    <path d="M150 186 L140 156" fill="none" stroke-width="10"/>
+    <path d="M110 150 C118 138 168 138 176 150 C168 160 120 162 110 150 Z" fill="#3b2a20"/>
+    <!-- handlebar -->
+    <path d="M262 186 L252 130" fill="none" stroke-width="10"/>
+    <path d="M232 124 C246 114 272 116 284 126" fill="none" stroke-width="10"/>
+    <path d="M280 122 L300 128" fill="none" stroke="#29a8e0" stroke-width="14"/>
+    <!-- pedal -->
+    <circle cx="176" cy="266" r="16" fill="#ffc928"/>
+    <path d="M176 266 L196 292" fill="none" stroke-width="7"/>
+    <path d="M186 296 H208" fill="none" stroke="#3b2a20" stroke-width="10"/>
+  </g>
+  <!-- bell -->
+  <circle cx="236" cy="138" r="9" fill="#ffc928" stroke="#5a4636" stroke-width="4"/>
+</svg>

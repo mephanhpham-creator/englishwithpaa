@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- toy truck, drawn to match the dog and cat cards -->
+  <circle cx="200" cy="205" r="182" fill="#cfe9f7"/>
+  <path d="M64 118 l8 -14 l8 14 l-8 14 z" fill="#9fd2ee"/>
+  <path d="M326 92 l6 -11 l6 11 l-6 11 z" fill="#9fd2ee"/>
+  <circle cx="70" cy="300" r="5" fill="#9fd2ee"/>
+  <ellipse cx="200" cy="324" rx="160" ry="12" fill="#a9cfe4"/>
+  <g stroke="#5a4636" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cargo box -->
+    <rect x="46" y="140" width="194" height="128" rx="14" fill="#ffc928"/>
+    <path d="M86 154 V254 M126 154 V254 M166 154 V254 M206 154 V254" stroke="#e9a800" stroke-width="6"/>
+    <!-- cab -->
+    <path d="M240 172 H300 C318 172 330 182 338 198 L356 236 V268 H240 Z" fill="#ec4a5e"/>
+    <path d="M258 188 H298 C306 188 312 192 316 200 L328 226 H258 Z" fill="#dff3ff"/>
+    <!-- chassis -->
+    <rect x="40" y="262" width="320" height="22" rx="10" fill="#4a5a6a"/>
+    <!-- lights + bumper -->
+    <rect x="346" y="242" width="16" height="14" rx="4" fill="#fff4a8" stroke-width="5"/>
+    <!-- wheels -->
+    <circle cx="110" cy="290" r="36" fill="#3b2a20"/>
+    <circle cx="296" cy="290" r="36" fill="#3b2a20"/>
+  </g>
+  <circle cx="110" cy="290" r="15" fill="#d9d4cf"/>
+  <circle cx="296" cy="290" r="15" fill="#d9d4cf"/>
+  <!-- smile on the cab window -->
+  <circle cx="276" cy="206" r="6" fill="#3b2a20"/>
+  <circle cx="300" cy="206" r="6" fill="#3b2a20"/>
+  <path d="M276 218 Q288 228 300 218" fill="none" stroke="#3b2a20" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="320" cy="250" r="8" fill="#f7b9b0" opacity="0.9"/>
+</svg>

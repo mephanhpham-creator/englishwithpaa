@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- rag doll, drawn to match the dog and cat cards -->
+  <circle cx="200" cy="205" r="182" fill="#fbd6e4"/>
+  <path d="M60 136 l8 -14 l8 14 l-8 14 z" fill="#f5abc8"/>
+  <path d="M330 110 l6 -11 l6 11 l-6 11 z" fill="#f5abc8"/>
+  <circle cx="332" cy="300" r="5" fill="#f5abc8"/>
+  <g stroke="#5a4636" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- legs -->
+    <path d="M176 300 V346" stroke-width="22"/>
+    <path d="M224 300 V346" stroke-width="22"/>
+    <path d="M176 300 V346" stroke="#ffe0c4" stroke-width="12"/>
+    <path d="M224 300 V346" stroke="#ffe0c4" stroke-width="12"/>
+    <ellipse cx="172" cy="352" rx="20" ry="11" fill="#ec4a5e"/>
+    <ellipse cx="228" cy="352" rx="20" ry="11" fill="#ec4a5e"/>
+    <!-- arms -->
+    <path d="M160 228 C136 240 124 262 122 282" fill="none" stroke-width="22"/>
+    <path d="M240 228 C264 240 276 262 278 282" fill="none" stroke-width="22"/>
+    <path d="M160 228 C136 240 124 262 122 282" fill="none" stroke="#ffe0c4" stroke-width="12"/>
+    <path d="M240 228 C264 240 276 262 278 282" fill="none" stroke="#ffe0c4" stroke-width="12"/>
+    <!-- pigtails -->
+    <path d="M114 118 C84 130 80 176 96 196 C116 188 128 160 130 138 Z" fill="#c8662e"/>
+    <path d="M286 118 C316 130 320 176 304 196 C284 188 272 160 270 138 Z" fill="#c8662e"/>
+    <!-- dress -->
+    <path d="M168 212 H232 L268 310 H132 Z" fill="#ec6aa0"/>
+    <!-- head -->
+    <circle cx="200" cy="140" r="72" fill="#ffe0c4"/>
+  </g>
+  <!-- dress dots + collar -->
+  <circle cx="176" cy="260" r="7" fill="#fff"/>
+  <circle cx="214" cy="282" r="7" fill="#fff"/>
+  <circle cx="228" cy="246" r="7" fill="#fff"/>
+  <circle cx="160" cy="294" r="6" fill="#fff"/>
+  <path d="M172 214 Q186 234 200 216 Q214 234 228 214 Z" fill="#fff" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+  <!-- hair fringe -->
+  <path d="M130 132 C132 84 170 66 200 66 C230 66 268 84 270 132 C246 112 226 104 200 116 C176 102 152 112 130 132 Z" fill="#c8662e" stroke="#5a4636" stroke-width="6" stroke-linejoin="round"/>
+  <!-- bows -->
+  <path d="M100 112 l-20 -14 l4 26 z M100 112 l14 -20 l8 22 z" fill="#29a8e0" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M300 112 l20 -14 l-4 26 z M300 112 l-14 -20 l-8 22 z" fill="#29a8e0" stroke="#5a4636" stroke-width="4" stroke-linejoin="round"/>
+  <!-- face -->
+  <circle cx="174" cy="146" r="9" fill="#3b2a20"/>
+  <circle cx="226" cy="146" r="9" fill="#3b2a20"/>
+  <circle cx="177" cy="142" r="3" fill="#fff"/>
+  <circle cx="229" cy="142" r="3" fill="#fff"/>
+  <path d="M182 172 Q200 188 218 172" fill="none" stroke="#5a4636" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="156" cy="166" r="11" fill="#f7a0a8" opacity="0.8"/>
+  <circle cx="244" cy="166" r="11" fill="#f7a0a8" opacity="0.8"/>
+</svg>
